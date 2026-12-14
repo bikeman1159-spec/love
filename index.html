@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маршрут нашего лета — С Днём Рождения, Рита! 🐰💖</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --card: rgba(255, 255, 255, 0.92);
+    --accent: #ff477e;
+    --accent-dark: #c9184a;
+    --accent-light: #ffd6e4;
+    --text: #3a2430;
+    --muted: #6d4c5d;
+    --line: #ff8fab;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    /* Эстетичный фон в стиле Pinterest: нежная винтажная клетка + пастельное свечение */
+    background-color: #fff5f8;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 182, 193, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255, 218, 224, 0.55) 0%, transparent 50%),
+      linear-gradient(90deg, rgba(255, 194, 209, 0.22) 50%, transparent 50%),
+      linear-gradient(rgba(255, 194, 209, 0.22) 50%, transparent 50%);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    padding-bottom: 90px;
+    position: relative;
+  }
+
+  /* Декоративные кружевные рамки по бокам экрана */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 10px;
+    border: 2px dashed rgba(255, 117, 143, 0.35);
+    border-radius: 28px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cute-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-sticker {
+    position: absolute;
+    opacity: 0.32;
+    filter: drop-shadow(0 4px 8px rgba(255, 71, 126, 0.15));
+    animation: floatSticker 7s ease-in-out infinite alternate;
+    user-select: none;
+  }
+  @keyframes floatSticker {
+    0% { transform: translateY(0px) rotate(-8deg) scale(1); }
+    100% { transform: translateY(-18px) rotate(10deg) scale(1.06); }
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Обложка в стиле скрапбукинг / Pinterest */
+  .hero {
+    text-align: center;
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border-radius: 34px;
+    padding: 38px 24px;
+    box-shadow: 0 18px 45px rgba(255, 71, 126, 0.16);
+    margin-bottom: 48px;
+    border: 3px solid #fff;
+    outline: 2px dashed var(--line);
+    outline-offset: -8px;
+    position: relative;
+  }
+  .hero::before {
+    content: '🐰🎀';
+    position: absolute;
+    top: -20px;
+    left: 26px;
+    font-size: 34px;
+    background: #fff;
+    padding: 4px 14px;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(255, 71, 126, 0.22);
+  }
+  .hero::after {
+    content: '🍓✨';
+    position: absolute;
+    top: -20px;
+    right: 26px;
+    font-size: 32px;
+    background: #fff;
+    padding: 4px 14px;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(255, 71, 126, 0.22);
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff758f, #ff477e);
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(255, 71, 126, 0.3);
+  }
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 62px;
+    color: var(--accent);
+    line-height: 1.05;
+    margin-bottom: 14px;
+    text-shadow: 2px 3px 0px #ffe0ea;
+  }
+  .subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 26px;
+    line-height: 1.55;
+  }
+  .polaroid-cover {
+    background: #fff;
+    padding: 16px 16px 28px 16px;
+    box-shadow: 0 14px 36px rgba(255, 71, 126, 0.24);
+    border-radius: 18px;
+    border: 2px solid var(--accent-light);
+    display: inline-block;
+    max-width: 440px;
+    width: 100%;
+    transform: rotate(-1.2deg);
+    transition: transform 0.35s ease;
+    position: relative;
+  }
+  .polaroid-cover::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 110px;
+    height: 26px;
+    background: rgba(255, 182, 193, 0.65);
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .polaroid-cover:hover { transform: rotate(0deg) scale(1.02); }
+  .polaroid-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+  }
+  .polaroid-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    margin-top: 14px;
+    color: var(--accent-dark);
+  }
+
+  /* Разделитель городов */
+  .city-banner {
+    text-align: center;
+    margin: 44px 0 32px;
+  }
+  .city-banner span {
+    background: linear-gradient(135deg, #ff477e 0%, #ff85a1 100%);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: 35px;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 10px 25px rgba(255, 71, 126, 0.35);
+    display: inline-block;
+    border: 3px solid #fff;
+  }
+
+  /* Маршрут */
+  .timeline {
+    position: relative;
+    padding-left: 34px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background-image: linear-gradient(to bottom, var(--accent) 55%, transparent 55%);
+    background-size: 4px 18px;
+  }
+  .stop {
+    position: relative;
+    background: var(--card);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 12px 32px rgba(255, 71, 126, 0.14);
+    border: 2px solid #fff;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.6s ease;
+  }
+  .stop.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stop-sticker {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 30px;
+    transform: rotate(10deg);
+  }
+  .stop-dot {
+    position: absolute;
+    left: -30px;
+    top: 28px;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border: 4px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--line);
+  }
+  .stop-num {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    padding: 5px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .stop h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: var(--accent-dark);
+    line-height: 1.1;
+  }
+  .stop p {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .stop img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+    border: 4px solid #fff;
+  }
+
+  /* Финал */
+  .finale {
+    background: linear-gradient(135deg, #ff477e 0%, #ff85a1 100%);
+    color: #fff;
+    border-radius: 34px;
+    padding: 40px 26px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(255, 71, 126, 0.42);
+    margin-top: 48px;
+    border: 4px solid #fff;
+    position: relative;
+  }
+  .finale h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 54px;
+    margin-bottom: 14px;
+    line-height: 1.08;
+    text-shadow: 0 3px 10px rgba(180, 20, 60, 0.25);
+  }
+  .finale p {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .finale img {
+    width: 100%;
+    max-width: 410px;
+    height: auto;
+    border-radius: 22px;
+    border: 5px solid #fff;
+    margin: 0 auto 28px;
+    display: block;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  }
+  .heart-btn {
+    background: #fff;
+    color: var(--accent);
+    border: none;
+    padding: 18px 36px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulseBtn 2s infinite;
+  }
+  .heart-btn:hover { transform: scale(1.06); }
+  .heart-btn:active { transform: scale(0.94); }
+  @keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7), 0 10px 25px rgba(0,0,0,0.18); }
+    50% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0), 0 10px 25px rgba(0,0,0,0.18); }
+  }
+
+  /* Большие летящие эмодзи снизу вверх */
+  .floating-heart {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 9999;
+    filter: drop-shadow(0 6px 12px rgba(255, 71, 126, 0.3));
+    animation: floatUpHuge 3.8s cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
+  }
+  @keyframes floatUpHuge {
+    0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.5); opacity: 1; }
+    30% { transform: translateY(-35vh) translateX(25px) rotate(15deg) scale(1.15); opacity: 1; }
+    70% { transform: translateY(-75vh) translateX(-25px) rotate(-15deg) scale(1.25); opacity: 0.95; }
+    100% { transform: translateY(-115vh) translateX(15px) rotate(20deg) scale(1.35); opacity: 0; }
+  }
+
+  /* Взрыв-салют прямо из кнопки */
+  .burst-emoji {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    animation: burstOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes burstOut {
+    0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+  }
+
+  /* Волшебный след за курсором/пальцем */
+  .cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-size: 18px;
+    animation: sparkleFade 0.9s ease-out forwards;
+  }
+  @keyframes sparkleFade {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%, -120%) scale(1.2) rotate(25deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="cute-bg" id="cuteBg"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="badge">✈️ МОСКВА ↔ НОВОКУЗНЕЦК 🐰</div>
+    <h1>Карта наших воспоминаний</h1>
+    <p class="subtitle">От переписок на расстоянии до самых тёплых встреч в жизни. Специальный выпуск ко дню рождения Риты ✨</p>
+    <div class="polaroid-cover">
+      <img src="cover.jpg" alt="Рита">
+      <div class="polaroid-caption">Главная героиня этого маршрута ❤️</div>
+    </div>
+  </div>
+
+  <div class="city-banner"><span>🌸 Часть 1: Летняя Москва 🌸</span></div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🚢☀️</div>
+      <div class="stop-num">Остановка №1</div>
+      <h3>Северный речной вокзал</h3>
+      <p>Ты прилетела в Москву, и началось наше настоящее путешествие! Прогулка по воде на верхней палубе двухэтажного кораблика и солнце вокруг.</p>
+      <img src="1.jpg" alt="Кораблик">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🐶💕</div>
+      <div class="stop-num">Остановка №2</div>
+      <h3>Знакомство с Марсом</h3>
+      <p>Важнейший этап проверки — визит ко мне домой и встреча с главным членом семьи, французским бульдогом Марсом. Кажется, он влюбился с первого взгляда!</p>
+      <img src="2.jpg" alt="С Марсом">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🏛️🌿</div>
+      <div class="stop-num">Остановка №3</div>
+      <h3>Усадьба «Архангельское»</h3>
+      <p>Выбрались за город погулять по красивым местам. Кадр со спины на фоне колонн и зелёного парка — просто как сцена из кино.</p>
+      <img src="3.jpg" alt="Архангельское">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🐰💤</div>
+      <div class="stop-num">Остановка №4</div>
+      <h3>Станция «Уютный кокон»</h3>
+      <p>Тот самый легендарный момент, когда ты официально протестировала мою кровать в компании с пачкой чипсов. Максимальный уровень комфорта!</p>
+      <img src="4.jpg" alt="Уютный кокон">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🏡💖</div>
+      <div class="stop-num">Остановка №5</div>
+      <h3>Выезд на дачу</h3>
+      <p>Поездка за город с родителями и наше уютное, личное время вдвоём на втором этаже. Моменты, которые хочется поставить на повтор.</p>
+      <img src="5.jpg" alt="На даче">
+    </div>
+  </div>
+  <div class="city-banner"><span>✈️ Перелёт 3 000 км → Часть 2: Новокузнецк 🎀</span></div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🎬✨</div>
+      <div class="stop-num">Остановка №6</div>
+      <h3>Ответный визит в Сибирь</h3>
+      <p>Теперь моя очередь лететь к тебе! Я с родителями прилетел в Новокузнецк, и эта твоя счастливая улыбка на фоне кинотеатра «Сибирь» стоила всех километров.</p>
+      <img src="6.jpg" alt="Новокузнецк Сибирь">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🌳✌️</div>
+      <div class="stop-num">Остановка №7</div>
+      <h3>Прогулки по паркам</h3>
+      <p>Ты показывала мне свои родные маршруты и зелёные аллеи. Даже пасмурное небо не мешало, когда мы были рядом.</p>
+      <img src="7.jpg" alt="Парк">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">🏛️🌸</div>
+      <div class="stop-num">Остановка №8</div>
+      <h3>Сердце города</h3>
+      <p>Изучали самые яркие и красивые места в центре Новокузнецка — от Театральной площади до уютных улочек.</p>
+      <img src="8.jpg" alt="Центр города">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">⛰️☁️</div>
+      <div class="stop-num">Остановка №9</div>
+      <h3>Кузнецкая крепость</h3>
+      <p>Поднялись наверх, чтобы увидеть весь Новокузнецк и горы как на ладони. Невероятный вид и ощущение полной свободы.</p>
+      <img src="9.jpg" alt="Кузнецкая крепость">
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-sticker">⛲❤️</div>
+      <div class="stop-num">Остановка №10</div>
+      <h3>На одной волне</h3>
+      <p>За всё это время мы стали гораздо ближе, узнали друг друга в реальной жизни и поняли главное: нам по-настоящему хорошо друг с другом.</p>
+      <img src="10.jpg" alt="У фонтана">
+    </div>
+  </div>
+  <div class="finale">
+    <h2>Конечная точка: Твой День Рождения! 🎂🐰</h2>
+    <p>Риточка, я тебя люблю, с днём рождения, моё солнышко! ♥️<br>Пусть впереди у нас будет ещё больше городов, встреч и смешных моментов.</p>
+    <img src="final.jpg" alt="Финальное фото">
+    <button class="heart-btn" id="hugBtn" onclick="launchHearts(event)">Нажми, чтобы получить обнимашки 🐰💕</button>
+  </div>
+</div>
+
+<script>
+  // 1. Эстетичные стикеры на фоне (Pinterest coquette vibe)
+  const bg = document.getElementById('cuteBg');
+  const stickers = ['🐰', '🐇', '🎀', '🩰', '🍓', '💌', '🌸', '✨', '🧸', '🍰'];
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-sticker';
+    el.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+    el.style.left = Math.random() * 96 + 'vw';
+    el.style.top = Math.random() * 96 + 'vh';
+    el.style.fontSize = (20 + Math.random() * 18) + 'px';
+    el.style.animationDelay = (Math.random() * 5) + 's';
+    el.style.animationDuration = (5 + Math.random() * 4) + 's';
+    bg.appendChild(el);
+  }
+
+  // 2. Плавное появление карточек
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.stop').forEach(el => observer.observe(el));
+
+  // 3. Гигантские эмодзи + взрыв-салют из кнопки
+  function launchHearts(e) {
+    const emojis = ['🐰', '💖', '❤️', '🎀', '🌸', '✨', '🥰', '🎂', '🍓', '🧸'];
+    
+    // Взрыв из самой кнопки
+    const rect = e.target.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    for (let j = 0; j < 28; j++) {
+      const burst = document.createElement('div');
+      burst.className = 'burst-emoji';
+      burst.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      burst.style.left = centerX + 'px';
+      burst.style.top = centerY + 'px';
+      burst.style.fontSize = (32 + Math.random() * 26) + 'px';
+      
+      const angle = (Math.PI * 2 * j) / 28 + (Math.random() * 0.3);
+      const distance = 120 + Math.random() * 240;
+      burst.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+      burst.style.setProperty('--ty', Math.sin(angle) * distance - 60 + 'px');
+      burst.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+      
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1450);
+    }
+
+    // Гигантские летящие снизу вверх эмодзи
+    for (let i = 0; i < 42; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = (2 + Math.random() * 90) + 'vw';
+        heart.style.fontSize = (42 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (2.6 + Math.random() * 1.8) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4500);
+      }, i * 55);
+    }
+  }
+
+  // 4. Милые искорки при движении мышки или касании экрана
+  let lastSparkle = 0;
+  function createSparkle(x, y) {
+    const now = Date.now();
+    if (now - lastSparkle < 90) return;
+    lastSparkle = now;
+    const sp = document.createElement('div');
+    sp.className = 'cursor-sparkle';
+    const tiny = ['✨', '💖', '🌸', '🎀'];
+    sp.innerText = tiny[Math.floor(Math.random() * tiny.length)];
+    sp.style.left = x + 'px';
+    sp.style.top = y + 'px';
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  }
+  document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches[0]) createSparkle(e.touches[0].clientX, e.touches[0].clientY);
+  });
+</script>
+</body>
+</html>
